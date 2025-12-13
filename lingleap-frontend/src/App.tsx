@@ -15,7 +15,7 @@ import SpeakingTasksPage from './pages/SpeakingTasks/SpeakingTasksPage';
 import SpeakingTestPage from './pages/SpeakingTest/SpeakingTest'; // Corrected: File is SpeakingTest.tsx
 import AIChatPage from './pages/AIChat/AIChat'; // Corrected: File is AIChat.tsx, this will be the selection page
 import ChatInterface from './pages/AIChat/ChatInterface'; // This is a new component for the actual chat window
-
+import ComingSoon from './pages/ComingSoon';   
 function App() {
   return (
     <AuthProvider>
@@ -28,10 +28,11 @@ function App() {
 
           {/* Protected Routes */}
           <Route element={<ProtectedRoute />}>
-            <Route element={<DashboardLayout />}>
+            <Route element= {<DashboardLayout />}>
                 <Route path="/reading-tasks" element={<ReadingTasksPage />} />
                 <Route path="/speaking-tasks" element={<SpeakingTasksPage />} />
                 <Route path="/ai-chat" element={<AIChatPage />} />
+                <Route path="/coming-soon" element={<ComingSoon />} />
             </Route>
             <Route path="/reading-test/:id" element={<ReadingTestPage />} />
             <Route path="/speaking-test/:id" element={<SpeakingTestPage />} />

@@ -1,70 +1,170 @@
-.centered {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    font-size: 1.5rem;
+/* General Layout & Page Styling */
+.pageWrapper {
+    background-color: #f0f2f5;
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
-.testContainer {
-    padding: 2rem;
-}
-.testHeader {
+
+.topHeader {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 2rem;
-    border-bottom: 1px solid #ddd;
-    padding-bottom: 1rem;
+    background-color: #2e7d7c; /* Dark teal from image */
+    padding: 0.5rem 2rem;
+    color: white;
 }
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.headerControls {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.controlButton, .nextButton {
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    background-color: transparent;
+    border: 1px solid #ffffff80;
+    color: white;
+}
+
+.controlButton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.nextButton {
+    background-color: white;
+    color: #333;
+    border: 1px solid white;
+    font-weight: bold;
+}
+
+.nextButton:disabled {
+     background-color: #e0e0e0;
+     color: #999;
+     border-color: #e0e0e0;
+     cursor: not-allowed;
+}
+
+.subHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 2rem;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e0e0e0;
+    color: #555;
+    font-size: 0.9rem;
+}
+
+.timer {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.hideTimeButton {
+    background: none;
+    border: none;
+    color: #007bff;
+    cursor: pointer;
+    text-decoration: underline;
+    font-size: 0.9rem;
+}
+
+/* Main Content: Passage and Question */
 .testLayout {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 2rem;
-    height: calc(100vh - 150px);
+    padding: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
 }
+
+.passageContainer, .questionContainer {
+    background-color: white;
+    padding: 1.5rem 2rem;
+    border: 1px solid #e0e0e0;
+}
+
 .passageContainer {
-    background: #fff;
-    padding: 1.5rem;
-    border-radius: 8px;
+    max-height: calc(100vh - 200px); /* Adjust height to prevent page overflow */
     overflow-y: auto;
+}
+
+.passageTitle {
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.passageText p {
+    line-height: 1.7;
+    color: #333;
+    font-size: 1rem;
+    white-space: pre-wrap; /* Preserves line breaks from data */
+}
+
+.highlightedWord {
+    background-color: #3b82f6; /* Blue highlight */
+    color: white;
+    padding: 0.1rem 0.3rem;
+}
+
+.questionText {
+    font-size: 1.1rem;
+    color: #333;
+    margin-bottom: 2rem;
     line-height: 1.6;
 }
-.questionContainer {
-    background: #fff;
-    padding: 1.5rem;
-    border-radius: 8px;
-}
-.questionText {
-    font-weight: bold;
-    font-size: 1.1rem;
-    margin-bottom: 1.5rem;
-}
+
 .options {
     display: flex;
     flex-direction: column;
     gap: 1rem;
 }
+
 .optionLabel {
     display: block;
     padding: 1rem;
-    border: 1px solid #ddd;
-    border-radius: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
     cursor: pointer;
-    transition: background-color 0.2s;
+    transition: background-color 0.2s, border-color 0.2s;
+    font-size: 1rem;
 }
+
 .optionLabel:hover {
-    background-color: #f0f0f0;
+    background-color: #f7f7f7;
 }
+
 .optionLabel.selected {
-    background-color: #dbeafe;
-    border-color: #3498db;
+    background-color: #e0eafc;
+    border-color: #3b82f6;
 }
-.optionLabel input {
-    margin-right: 0.5rem;
+
+.radioInput {
+    display: none; /* Hide the default radio button */
 }
+
+/* Submit Button */
+.submitWrapper {
+    text-align: center;
+    padding-bottom: 2rem;
+}
+
 .submitButton {
-    display: block;
-    margin: 2rem auto 0;
     padding: 0.8rem 2.5rem;
     font-size: 1.1rem;
     background-color: #2ecc71;
@@ -73,17 +173,35 @@
     border-radius: 5px;
     cursor: pointer;
 }
+
+/* Centered container for loading/error states */
+.centered {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-size: 1.5rem;
+}
+
+/* Results Page Styling */
 .resultsContainer {
     text-align: center;
     padding-top: 5rem;
 }
+
 .score {
     font-size: 2rem;
     font-weight: bold;
     color: #2c3e50;
+    margin: 1rem 0 2rem;
 }
-.navButton {
+
+.resultsButton {
     padding: 0.8rem 1.5rem;
-    font-size: 1rem;
+    font-size: 1.1rem;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 5px;
     cursor: pointer;
 }

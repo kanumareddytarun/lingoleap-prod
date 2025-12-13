@@ -1,66 +1,124 @@
 .header {
-    background-color: #fff;
-    border-bottom: 1px solid #e0e0e0;
+    background-color: #FDFDFD; /* Light off-white background */
+    border-bottom: 1px solid #EAEAEA;
     padding: 1rem 0;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 }
 
 .container {
-    max-width: 1200px;
+    width: 90%;
+    max-width: 1440px;
     margin: 0 auto;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0 2rem;
 }
 
+/* Logo and Icon Styling */
 .logo {
-    font-size: 1.5rem;
-    font-weight: bold;
-    color: #333;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
     text-decoration: none;
 }
 
+.logo span {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #212121;
+}
+
+.logoIcon {
+    width: 44px;
+    height: 44px;
+    background-color: #F98918;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Creates the 'L' shape inside the icon */
+.logoIcon::before {
+    content: '';
+    position: absolute;
+    width: 9px;
+    height: 24px;
+    background-color: white;
+    left: 10px;
+    bottom: 10px;
+}
+.logoIcon::after {
+    content: '';
+    position: absolute;
+    width: 22px;
+    height: 9px;
+    background-color: white;
+    left: 10px;
+    bottom: 10px;
+}
+
+/* Navigation Links */
 .nav {
     display: flex;
-    gap: 1.5rem;
+    gap: 2rem;
 }
 
 .nav a {
     text-decoration: none;
-    color: #555;
+    color: #666666;
     font-weight: 500;
-    transition: color 0.3s;
+    font-size: 1rem;
+    transition: color 0.2s ease;
 }
 
 .nav a:hover {
-    color: #007bff;
+    color: #111;
 }
 
+/* Style for the active 'Home' link */
+.nav a.active {
+    color: #111;
+    font-weight: 700;
+}
+
+/* Authentication Buttons */
 .authButtons {
     display: flex;
-    gap: 1rem;
+    align-items: center;
+    gap: 1.75rem;
 }
 
 .loginBtn {
-    padding: 0.5rem 1.5rem;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    background-color: transparent;
-    cursor: pointer;
     text-decoration: none;
     color: #333;
+    font-weight: 600;
+    font-size: 1rem;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.loginBtn:hover {
+    color: #000;
 }
 
 .startFreeBtn {
-    padding: 0.5rem 1.5rem;
+    padding: 0.8rem 1.6rem;
     border: none;
-    border-radius: 5px;
-    background-color: #ff7f50;
+    border-radius: 8px;
+    background-color: #F98918;
     color: white;
-    font-weight: bold;
+    font-weight: 600;
     cursor: pointer;
     text-decoration: none;
+    font-size: 1rem;
+    white-space: nowrap;
+    transition: background-color 0.2s ease;
+}
+
+.startFreeBtn:hover {
+    background-color: #e07a16;
 }

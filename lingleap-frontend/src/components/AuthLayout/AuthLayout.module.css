@@ -1,0 +1,134 @@
+/* --- FILENAME: src/components/AuthLayout/AuthLayout.module.css --- */
+.pageContainer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+    width: 100%;
+    background-color: #F9FAFB; /* Background for the form side */
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.promoPanel {
+    background-color: #FFFFFF;
+    padding: 3rem 4rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.promoContent {
+    max-width: 500px;
+}
+
+.logoContainer {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 4rem;
+}
+
+.logoText {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #212121;
+}
+
+.logoIcon {
+    width: 44px;
+    height: 44px;
+    background-color: #F98918;
+    position: relative;
+}
+
+.logoIcon::before {
+    content: '';
+    position: absolute;
+    width: 9px;
+    height: 24px;
+    background-color: white;
+    left: 10px;
+    bottom: 10px;
+}
+
+.logoIcon::after {
+    content: '';
+    position: absolute;
+    width: 22px;
+    height: 9px;
+    background-color: white;
+    left: 10px;
+    bottom: 10px;
+}
+
+.promoPanel h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #111827;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}
+
+.promoPanel p {
+    font-size: 1.125rem;
+    color: #4B5563;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+.avatars {
+    display: flex;
+}
+
+.avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 3px solid #FFFFFF;
+    background-color: #D1D5DB; /* Placeholder color */
+    background-size: cover;
+    background-position: center;
+}
+.avatar:not(:first-child) {
+    margin-left: -16px;
+}
+
+/* --- IMAGES UPDATED HERE --- */
+.avatar1 {
+    background-image: url('https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=880&q=80');
+}
+.avatar2 {
+    background-image: url('https://images.unsplash.com/photo-1527980965255-d3b416303d12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=880&q=80');
+}
+.avatar3 {
+    background-image: url('https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');
+}
+
+.dashboardImage {
+    margin-top: 3rem;
+    height: 350px;
+    border-radius: 12px;
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    /* --- IMAGE UPDATED HERE --- */
+    background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');
+}
+
+.formPanel {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .pageContainer {
+        grid-template-columns: 1fr;
+    }
+    .promoPanel {
+        display: none; /* Hide the promo panel on smaller screens */
+    }
+    .formPanel {
+        background-color: #FFFFFF; /* Use white background when it's the full page */
+    }
+}

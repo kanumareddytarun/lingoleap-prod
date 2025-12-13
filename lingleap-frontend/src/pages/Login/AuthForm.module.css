@@ -1,76 +1,197 @@
-.authContainer {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
-  background-color: #f4f7f6;
+/* --- FILENAME: src/pages/Login/AuthForm.module.css --- */
+.formWrapper {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+}
+
+.formHeader {
+    text-align: left;
+    margin-bottom: 2rem;
+}
+
+.formHeader h2 {
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: #111827;
+    margin: 0 0 0.5rem;
+}
+
+.formHeader p {
+    margin: 0;
+    color: #6B7280;
+}
+
+.link {
+    color: #F98918;
+    font-weight: 600;
+    text-decoration: none;
+}
+.link:hover {
+    text-decoration: underline;
+}
+
+.authMethodToggle {
+    display: flex;
+    border: 1px solid #D1D5DB;
+    border-radius: 0.5rem;
+    padding: 4px;
+    margin-bottom: 2rem;
+}
+
+.toggleButton {
+    flex: 1;
+    padding: 0.6rem 1rem;
+    border: none;
+    border-radius: 0.375rem;
+    background-color: transparent;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    color: #374151;
+    transition: all 0.2s ease-in-out;
+}
+.toggleButton.active {
+    background-color: #111827;
+    color: #FFFFFF;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+}
+.toggleButton svg {
+    width: 20px;
+    height: 20px;
 }
 
 .authForm {
-  background: white;
-  padding: 2.5rem;
-  border-radius: 8px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-  width: 100%;
-  max-width: 400px;
-  text-align: center;
+    width: 100%;
 }
 
-.authForm h2 {
-  margin-top: 0;
-  margin-bottom: 1.5rem;
-  color: #333;
+.inputGroup {
+    margin-bottom: 1.25rem;
+    text-align: left;
 }
 
-.formGroup {
-  margin-bottom: 1.5rem;
-  text-align: left;
+.inputGroup label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 0.5rem;
 }
 
-.formGroup label {
-  display: block;
-  margin-bottom: 0.5rem;
-  font-weight: 600;
-  color: #555;
+.inputGroup input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid #D1D5DB;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.inputGroup input:focus {
+    outline: none;
+    border-color: #F98918;
+    box-shadow: 0 0 0 3px rgba(249, 137, 24, 0.2);
 }
 
-.formGroup input {
-  width: 100%;
-  padding: 0.75rem;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  box-sizing: border-box; /* Important */
+.passwordInputContainer {
+    position: relative;
+}
+
+.passwordIcon {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    color: #9CA3AF;
+}
+
+.forgotPassword {
+    display: block;
+    text-align: right;
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+}
+
+.invitationCode {
+    text-align: right;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #6B7280;
+    margin-bottom: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.25rem;
+}
+.invitationCode svg {
+    width: 20px;
+    height: 20px;
 }
 
 .submitButton {
-  width: 100%;
-  padding: 0.8rem;
-  background-color: #007bff;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  font-size: 1rem;
-  font-weight: bold;
-  cursor: pointer;
-  transition: background-color 0.3s;
+    width: 100%;
+    padding: 0.8rem;
+    background-color: #F98918;
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.submitButton:hover {
+    background-color: #e07a16;
 }
 
-.submitButton:hover {
-  background-color: #0056b3;
+.separator {
+    text-align: center;
+    color: #9CA3AF;
+    margin: 1.5rem 0;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+.separator::before, .separator::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background-color: #E5E7EB;
+}
+
+.googleButton {
+    width: 100%;
+    padding: 0.7rem;
+    background-color: #FFFFFF;
+    color: #374151;
+    border: 1px solid #D1D5DB;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+}
+.googleButton:hover {
+    background-color: #F9FAFB;
 }
 
 .error {
-  color: #dc3545;
-  margin-bottom: 1rem;
-}
-
-.switchText {
-  margin-top: 1.5rem;
-  color: #555;
-}
-
-.switchText a {
-  color: #007bff;
-  text-decoration: none;
-  font-weight: 600;
+    color: #EF4444;
+    background-color: #FEF2F2;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    font-size: 0.875rem;
 }

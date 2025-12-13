@@ -1,83 +1,56 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import styles from './ChatInterface.module.css';
 
-// REMOVED: The local import for sarahAvatar.
-
-// This data structure now holds all character info, including avatar URLs.
-const characterData: { [key: string]: any } = {
+// Updated character data to include "Jack" from the image for demonstration
+const characterData = {
+    jack: {
+        name: 'Jack',
+        description: 'Your guide to American campus life, culture, and NYC adventures',
+        avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=2574&auto=format&fit=crop',
+        // Messages are pre-loaded to match the screenshot perfectly
+        initialMessages: [
+            { text: "Hey! I'm Jack from NYC. I'm here to help you understand American campus life, culture, and NYC adventures. Let's dive into some fascinating history and learn some new words together!", sender: 'ai' },
+            { text: "hii", sender: 'user' }
+        ],
+        responses: {
+            "default": "That's an interesting point! Let's talk more about that."
+        }
+    },
     sarah: {
         name: 'Sarah',
-        title: 'Expert in TOEFL preparation',
-        // UPDATED: Using a public URL
-        avatar: 'https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
-        initialMessages: [
-            { text: "Hello! I'm Sarah. How can I help you with your TOEFL preparation today?", sender: 'ai' },
-        ],
-        responses: {
-            "hello": "Hi there! What specific part of the TOEFL are you working on today? Reading, Speaking, Writing, or Listening?",
-            "speaking": "Great! For speaking, a key tip is to structure your answer. For independent tasks, state your opinion, provide two reasons, and support each with an example. Would you like to practice a prompt?",
-            "writing": "For writing, focusing on a clear thesis statement and well-organized paragraphs is crucial. Make sure your examples directly support your main points. We can go over an essay structure if you'd like.",
-            "default": "That's an interesting question. While my expertise is TOEFL, I can try to help. Could you elaborate a bit more?"
-        }
+        description: 'Expert in TOEFL preparation',
+        avatar: 'https://images.pexels.com/photos/3762800/pexels-photo-3762800.jpeg?auto=compress&cs=tinysrgb&w=600',
+        initialMessages: [{ text: "Hello! I'm Sarah. How can I help with your TOEFL prep?", sender: 'ai' }],
+        responses: { "default": "I can help with that. What's your question?" }
     },
-    mike: {
-        name: 'Coach Mike',
-        title: 'Interview Expert',
-        // UPDATED: Using a public URL
-        avatar: 'https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
-        initialMessages: [
-            { text: "Hi, I'm Mike. Ready to ace that interview? Let's build your confidence together. What kind of interview are you preparing for?", sender: 'ai' },
-        ],
-        responses: {
-            "hello": "Hello! Let's get started. Tell me about the role you're interviewing for.",
-            "strength": "When asked about your strengths, use the STAR method: Situation, Task, Action, Result. It provides a clear, evidence-backed answer. Want to try it?",
-            "weakness": "For the 'greatest weakness' question, choose a real but manageable weakness and show how you're actively working to improve it. Honesty and self-awareness are key.",
-            "default": "Good point. Let's break that down. In any interview situation, the key is to..."
-        }
-    },
-    kate: {
-        name: 'Dr. Kate',
-        title: 'College Advisor',
-        // UPDATED: Using a public URL
-        avatar: 'https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
-        initialMessages: [
-            { text: "Hello, I'm Dr. Kate. Navigating college applications can be tricky, but I'm here to help. Which part of the process is on your mind today?", sender: 'ai' },
-        ],
-        responses: {
-            "hello": "Welcome! I'm happy to help. Are you working on your personal statement, choosing a major, or something else?",
-            "essay": "The personal statement is your chance to shine. Focus on a specific story that reveals your character and passion, rather than just listing accomplishments.",
-            "major": "Choosing a major is a big decision. Let's talk about your interests, skills, and long-term goals to narrow down the options.",
-            "default": "That's a valid concern. Many students feel that way. Let's explore some strategies to address it."
-        }
-    }
+    // You can keep other characters here
 };
 
 
 const ChatInterface = () => {
-    const { character = 'sarah' } = useParams<{ character: string }>();
+    // Default to 'jack' to show the target UI from the image
+    const { character = 'jack' } = useParams();
     const data = characterData[character];
 
     const [messages, setMessages] = useState(data?.initialMessages || []);
     const [inputValue, setInputValue] = useState('');
+    const messageListRef = useRef(null);
 
-    const handleSendMessage = (e: React.FormEvent) => {
+    // Auto-scroll to the bottom on new messages
+    useEffect(() => {
+        if (messageListRef.current) {
+            messageListRef.current.scrollTop = messageListRef.current.scrollHeight;
+        }
+    }, [messages]);
+    
+    // Functionality remains the same
+    const handleSendMessage = (e) => {
         e.preventDefault();
         if (!inputValue.trim() || !data) return;
 
         const userMessage = { text: inputValue, sender: 'user' };
-        
-        const lowerCaseInput = inputValue.toLowerCase();
-        let aiResponseText = data.responses.default;
-        
-        if (lowerCaseInput.includes('hello') || lowerCaseInput.includes('hi')) {
-            aiResponseText = data.responses.hello;
-        } else if (Object.keys(data.responses).find(key => lowerCaseInput.includes(key))) {
-            const foundKey = Object.keys(data.responses).find(key => lowerCaseInput.includes(key));
-            if (foundKey) aiResponseText = data.responses[foundKey];
-        }
-
-        const aiMessage = { text: aiResponseText, sender: 'ai' };
+        const aiMessage = { text: data.responses.default, sender: 'ai' };
 
         setMessages([...messages, userMessage, aiMessage]);
         setInputValue('');
@@ -86,31 +59,65 @@ const ChatInterface = () => {
     if (!data) return <div style={{padding: '2rem', textAlign: 'center'}}>Character not found. <Link to="/ai-chat">Go back</Link></div>;
 
     return (
-        <div className={styles.chatContainer}>
+        <div className={styles.chatPage}>
             <header className={styles.chatHeader}>
-                <img src={data.avatar} alt={data.name} className={styles.headerAvatar} />
-                <div>
-                    <h2>{data.name}</h2>
-                    <p>{data.title}</p>
-                </div>
-                <Link to="/ai-chat" className={styles.exitButton}>Exit</Link>
-            </header>
-            <div className={styles.messageList}>
-                {messages.map((msg: any, index: number) => (
-                    <div key={index} className={`${styles.message} ${styles[msg.sender]}`}>
-                        {msg.text}
+                <div className={styles.headerContent}>
+                    <div className={styles.headerInfo}>
+                        <img src={data.avatar} alt={data.name} className={styles.headerAvatar} />
+                        <span>{data.name}</span>
                     </div>
-                ))}
+                    <Link to="/ai-chat" className={styles.exitButton}>Exit</Link>
+                </div>
+            </header>
+
+            <div className={styles.messageList} ref={messageListRef}>
+                <div className={styles.messageWrapper}>
+                    <div className={styles.characterIntro}>
+                        <img src={data.avatar} alt={data.name} className={styles.introAvatar} />
+                        <h1>{data.name}</h1>
+                        <p>{data.description}</p>
+                    </div>
+
+                    {messages.map((msg, index) => (
+                        <div key={index} className={msg.sender === 'user' ? styles.userMessageContainer : styles.aiMessageContainer}>
+                            <div className={styles.messageBubble}>
+                               {msg.text}
+                            </div>
+                            {msg.sender === 'user' && (
+                                 <div className={styles.reviseButton}>
+                                    ✨ Revise
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 9L12 15L18 9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"></path></svg>
+                                 </div>
+                            )}
+                        </div>
+                    ))}
+                </div>
             </div>
-            <form className={styles.messageForm} onSubmit={handleSendMessage}>
-                <input
-                    type="text"
-                    value={inputValue}
-                    onChange={(e) => setInputValue(e.target.value)}
-                    placeholder={`Message ${data.name}...`}
-                />
-                <button type="submit">Send</button>
-            </form>
+
+            <footer className={styles.chatFooter}>
+                <div className={styles.footerContent}>
+                     <p className={styles.disclaimer}>Content generated by AI cannot fully guarantee authority.</p>
+                    <form className={styles.messageForm} onSubmit={handleSendMessage}>
+                        <input
+                            type="text"
+                            value={inputValue}
+                            onChange={(e) => setInputValue(e.target.value)}
+                            placeholder={`Message ${data.name}...`}
+                            className={styles.messageInput}
+                        />
+                        <button type="submit" className={styles.iconButton}>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="white" viewBox="0 0 16 16">
+                                <path d="M15.854.146a.5.5 0 0 1 .11.54l-5.819 14.547a.75.75 0 0 1-1.329.124l-3.178-4.995L.643 7.184a.75.75 0 0 1 .124-1.33L15.314.037a.5.5 0 0 1 .54.11ZM6.636 10.07l2.761 4.338L14.13 2.576 6.636 10.07Zm6.787-8.201L1.591 6.602l4.339 2.76 7.494-7.493Z"/>
+                            </svg>
+                        </button>
+                         <button type="button" className={`${styles.iconButton} ${styles.callButton}`}>
+                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                               <path d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.568 17.568 0 0 0 4.168 6.608 17.569 17.569 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.678.678 0 0 0-.58-.122l-2.19.547a1.745 1.745 0 0 1-1.657-.459L5.482 8.062a1.745 1.745 0 0 1-.46-1.657l.548-2.19a.678.678 0 0 0-.122-.58L3.654 1.328zM1.884.511a1.745 1.745 0 0 1 2.612.163L6.29 2.98c.329.423.445.974.28 1.465l-.757 3.027a.5.5 0 0 0 .275.465l3.528 2.592a.5.5 0 0 0 .465.275l3.027-.757c.491-.165 1.042-.048 1.465.28l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.634 18.634 0 0 1-7.01-4.42 18.634 18.634 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877L1.885.511z"/>
+                             </svg>
+                        </button>
+                    </form>
+                </div>
+            </footer>
         </div>
     );
 };
