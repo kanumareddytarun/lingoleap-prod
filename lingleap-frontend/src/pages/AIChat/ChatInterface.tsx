@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import styles from './ChatInterface.module.css';
 
@@ -31,11 +31,11 @@ const characterData = {
 const ChatInterface = () => {
     // Default to 'jack' to show the target UI from the image
     const { character = 'jack' } = useParams();
-    const data = characterData[character];
+    const data = characterData[character as keyof typeof characterData];
 
     const [messages, setMessages] = useState(data?.initialMessages || []);
     const [inputValue, setInputValue] = useState('');
-    const messageListRef = useRef(null);
+    const messageListRef = useRef<HTMLDivElement | null>(null);
 
     // Auto-scroll to the bottom on new messages
     useEffect(() => {
@@ -45,7 +45,7 @@ const ChatInterface = () => {
     }, [messages]);
     
     // Functionality remains the same
-    const handleSendMessage = (e) => {
+    const handleSendMessage = (e: React.FormEvent) => {
         e.preventDefault();
         if (!inputValue.trim() || !data) return;
 
@@ -78,7 +78,7 @@ const ChatInterface = () => {
                         <p>{data.description}</p>
                     </div>
 
-                    {messages.map((msg, index) => (
+                    {messages.map((msg: any, index: number) => (
                         <div key={index} className={msg.sender === 'user' ? styles.userMessageContainer : styles.aiMessageContainer}>
                             <div className={styles.messageBubble}>
                                {msg.text}

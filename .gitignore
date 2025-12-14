@@ -3,3 +3,8 @@ __pycache__/
 *.pyc
 node_modules/
 dist/
+# Secrets
+.env
+*.json
+serviceAccountKey.json
+gcloud-credentials.json

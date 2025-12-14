@@ -1,4 +1,3 @@
-import React from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import styles from './Sidebar.module.css';
 import { useAuth } from '../../context/AuthContext';
@@ -16,7 +15,8 @@ const Sidebar = () => {
         navigate('/'); // Navigate to the home page
     };
 
-    const renderTag = (text, type) => {
+    const renderTag = (text: string, type: string) => {
+
         if (!text) return null;
         const tagClass = type === 'free' ? styles.tagFree : styles.tagNew;
         return <span className={`${styles.tag} ${tagClass}`}>{text}</span>;

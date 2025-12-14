@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 // import api from '../../services/api'; // Keep your API service
 import styles from './TasksPage.module.css';
@@ -19,7 +19,7 @@ const ReadingTasksPage = () => {
     const [error, setError] = useState('');
 
     // Mock data to perfectly match the UI in the screenshot
-    const mockTasks = [
+    const mockTasks: Task[] = [
         { id: 1, title: 'TPO-1 Reading Task 1', status: 'Not Completed' },
         { id: 2, title: 'TPO-1 Reading Task 2', status: 'Not Completed' },
         { id: 3, title: 'TPO-2 Reading Task 1', status: 'Not Completed' },

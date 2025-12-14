@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 // import api from '../../services/api'; // Keep your API service for fetching data
 import styles from './SpeakingTasksPage.module.css';
@@ -6,14 +6,19 @@ import styles from './SpeakingTasksPage.module.css';
 // --- Helper Icon Components (using SVG for high-quality icons) ---
 const SearchIcon = () => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>;
 const AppleIcon = () => <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" className={styles.appleIcon}><path d="M19.39,14.89a3.33,3.33,0,0,1-2.11-3.3,3.42,3.42,0,0,1,.86-2.45,4.06,4.06,0,0,0-3.32-1.6,4.3,4.3,0,0,0-3.69,2.23,4.1,4.1,0,0,0-1.5,3.18,4.6,4.6,0,0,0,2.69,4.23,1.17,1.17,0,0,0,.62.18,1,1,0,0,0,.64-0.21,4.5,4.5,0,0,0,1.51-2.08,1,1,0,0,1,1-.7,1,1,0,0,1,1,.76,4.08,4.08,0,0,0,1.44,2,1.21,1.21,0,0,0,.73.27,1.18,1.18,0,0,0,.7-0.21,1.11,1.11,0,0,0,.45-1Zm-5-11.45a3.89,3.89,0,0,0-2.81.9,4.2,4.2,0,0,0-1.12,3.13,1.18,1.18,0,0,0,1.18,1.24,1.16,1.16,0,0,0,1.17-1.24,4.29,4.29,0,0,0-1.2-3.11,1.17,1.17,0,0,1,.69-2A1.18,1.18,0,0,0,14.41,3.44Z"></path></svg>;
+type Task = {
+  id: number;
+  title: string;
+  status: 'Completed' | 'Not Completed';
+};
 
 const SpeakingTasksPage = () => {
-    const [tasks, setTasks] = useState([]);
+    const [tasks, setTasks] = useState<Task[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
 
     // Mock data to perfectly match the UI in the screenshot style
-    const mockTasks = [
+    const mockTasks: Task[] = [
         { id: 1, title: 'TPO-1 Speaking Task 1', status: 'Completed' },
         { id: 2, title: 'TPO-1 Speaking Task 2', status: 'Not Completed' },
         { id: 3, title: 'TPO-2 Speaking Task 1', status: 'Not Completed' },

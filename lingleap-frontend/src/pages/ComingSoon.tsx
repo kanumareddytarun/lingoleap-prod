@@ -1,4 +1,3 @@
-import React from 'react';
 
 const ComingSoon = () => {
     const styles = {
@@ -11,7 +10,7 @@ const ComingSoon = () => {
             fontFamily: "'Inter', sans-serif",
         },
         content: {
-            textAlign: 'center',
+            textAlign: 'center' as const,
         },
         header: {
             fontSize: '3rem',

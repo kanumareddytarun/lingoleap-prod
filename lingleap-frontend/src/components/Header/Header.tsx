@@ -1,4 +1,3 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 import styles from './Header.module.css';
 import { useAuth } from '../../context/AuthContext';
@@ -7,7 +6,7 @@ const Header = () => {
     const { isAuthenticated, logout } = useAuth();
 
     // This function prevents the default link behavior (navigation).
-    const handleDisabledClick = (e) => {
+    const handleDisabledClick = (e: React.FormEvent) => {
         e.preventDefault();
     };
 

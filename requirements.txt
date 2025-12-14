@@ -1,0 +1,14 @@
+Django>=5.0
+djangorestframework
+djangorestframework-simplejwt
+django-cors-headers
+python-dotenv
+google-cloud-storage
+assemblyai
+google-generativeai
+bcrypt
+# Production additions
+gunicorn
+psycopg2-binary
+dj-database-url
+whitenoise

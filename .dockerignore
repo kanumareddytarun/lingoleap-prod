@@ -1,0 +1,19 @@
+# Python virtual environment
+venv/
+
+# Node dependencies
+node_modules/
+lingleap-frontend/node_modules/
+
+# Git
+.git/
+
+# Environment variables
+.env
+
+# Local database
+db.sqlite3
+
+# Python cache
+__pycache__/
+*.pyc

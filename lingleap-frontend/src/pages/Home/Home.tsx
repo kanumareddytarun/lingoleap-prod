@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import styles from './HomePage.module.css';
 import Header from '../../components/Header/Header'; // <-- IMPORT THE HEADER
 
@@ -13,7 +13,8 @@ import { IoIosArrowForward } from 'react-icons/io';
 
 const HomePage = () => {
   // State for the FAQ section
-  const [openFaqIndex, setOpenFaqIndex] = useState(null);
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
+
   
   const faqData = [
     {
@@ -38,7 +39,7 @@ const HomePage = () => {
     }
   ];
 
-  const toggleFaq = (index) => {
+  const toggleFaq = (index: number) => {
     setOpenFaqIndex(openFaqIndex === index ? null : index);
   };
 
